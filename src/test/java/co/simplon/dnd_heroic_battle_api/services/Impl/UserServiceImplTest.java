@@ -1,11 +1,11 @@
 package co.simplon.dnd_heroic_battle_api.services.Impl;
 
-import co.simplon.dnd_heroic_battle_api.config.JwtProvider;
 import co.simplon.dnd_heroic_battle_api.dtos.user.Tokens;
 import co.simplon.dnd_heroic_battle_api.dtos.user.UserCreateDto;
 import co.simplon.dnd_heroic_battle_api.dtos.user.UserLoginDto;
 import co.simplon.dnd_heroic_battle_api.entities.User;
 import co.simplon.dnd_heroic_battle_api.repositories.UserRepository;
+import co.simplon.dnd_heroic_battle_api.utils.JwtProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -69,7 +69,7 @@ class UserServiceImplTest {
                 .thenReturn(Optional.of(user));
         when(encoder.matches(input.password(), user.getUserPassword())).thenReturn(true);
         when(jwt.generate(user.getUserId().toString())).thenReturn(token);
-        var actual = assertDoesNotThrow( () -> test.login(input));
+        var actual = assertDoesNotThrow(() -> test.login(input));
         assertEquals(user.getUserName(), actual.userName());
         assertEquals(user.getEmail(), actual.email());
         assertEquals(token, actual.tokens());

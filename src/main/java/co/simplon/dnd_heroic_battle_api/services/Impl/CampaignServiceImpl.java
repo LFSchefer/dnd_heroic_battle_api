@@ -1,12 +1,12 @@
 package co.simplon.dnd_heroic_battle_api.services.Impl;
 
-import co.simplon.dnd_heroic_battle_api.config.JwtHelper;
 import co.simplon.dnd_heroic_battle_api.dtos.campaign.CampaignCreate;
 import co.simplon.dnd_heroic_battle_api.dtos.campaign.CampaignUpdate;
 import co.simplon.dnd_heroic_battle_api.mappers.CampaignMapper;
 import co.simplon.dnd_heroic_battle_api.models.CampaignModel;
 import co.simplon.dnd_heroic_battle_api.repositories.CampaingRepository;
 import co.simplon.dnd_heroic_battle_api.services.CampaignService;
+import co.simplon.dnd_heroic_battle_api.utils.JwtHelper;
 import jakarta.transaction.Transactional;
 import org.hibernate.ResourceClosedException;
 import org.springframework.stereotype.Service;

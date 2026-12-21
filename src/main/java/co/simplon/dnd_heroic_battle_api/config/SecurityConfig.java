@@ -1,5 +1,7 @@
 package co.simplon.dnd_heroic_battle_api.config;
 
+import co.simplon.dnd_heroic_battle_api.utils.Argon2idPasswordEncoder;
+import co.simplon.dnd_heroic_battle_api.utils.JwtProvider;
 import com.auth0.jwt.algorithms.Algorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -8,8 +10,6 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder.BCryptVersion;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -29,8 +29,16 @@ public class SecurityConfig {
 
     @Value("${dnd_heroic_battle.cors}")
     private String origins;
-    @Value("${dnd_heroic_battle.bcrypt.cost}")
-    private int cost;
+    @Value("${dnd_heroic_battle.argon2.salt}")
+    private int salt;
+    @Value("${dnd_heroic_battle.argon2.hash}")
+    private int hash;
+    @Value("${dnd_heroic_battle.argon2.memory.limit}")
+    private int memLimit;
+    @Value("${dnd_heroic_battle.argon2.iteration}")
+    private int iteration;
+    @Value("${dnd_heroic_battle.argon2.parallelism}")
+    private int parallelism;
     @Value("${dnd_heroic_battle.jwt.secret}")
     private String secret;
     @Value("${dnd_heroic_battle.jwt.expire}")
@@ -57,7 +65,7 @@ public class SecurityConfig {
 
     @Bean
     PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder(BCryptVersion.$2B, cost);
+        return new Argon2idPasswordEncoder(parallelism, hash, memLimit, iteration, salt);
     }
 
     @Bean

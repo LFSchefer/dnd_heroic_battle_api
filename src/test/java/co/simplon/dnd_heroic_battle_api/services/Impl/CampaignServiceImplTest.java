@@ -1,11 +1,11 @@
 package co.simplon.dnd_heroic_battle_api.services.Impl;
 
-import co.simplon.dnd_heroic_battle_api.config.JwtHelper;
 import co.simplon.dnd_heroic_battle_api.dtos.campaign.CampaignCreate;
 import co.simplon.dnd_heroic_battle_api.dtos.campaign.CampaignUpdate;
 import co.simplon.dnd_heroic_battle_api.entities.Campaign;
 import co.simplon.dnd_heroic_battle_api.entities.User;
 import co.simplon.dnd_heroic_battle_api.repositories.CampaingRepository;
+import co.simplon.dnd_heroic_battle_api.utils.JwtHelper;
 import org.hibernate.ResourceClosedException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

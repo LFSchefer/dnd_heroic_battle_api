@@ -1,4 +1,4 @@
-package co.simplon.dnd_heroic_battle_api.config;
+package co.simplon.dnd_heroic_battle_api.utils;
 
 
 import org.springframework.security.core.Authentication;

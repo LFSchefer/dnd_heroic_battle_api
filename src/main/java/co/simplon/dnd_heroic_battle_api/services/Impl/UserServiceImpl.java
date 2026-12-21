@@ -1,6 +1,5 @@
 package co.simplon.dnd_heroic_battle_api.services.Impl;
 
-import co.simplon.dnd_heroic_battle_api.config.JwtProvider;
 import co.simplon.dnd_heroic_battle_api.dtos.user.Tokens;
 import co.simplon.dnd_heroic_battle_api.dtos.user.UserCreateDto;
 import co.simplon.dnd_heroic_battle_api.dtos.user.UserLoginDto;
@@ -9,6 +8,7 @@ import co.simplon.dnd_heroic_battle_api.entities.User;
 import co.simplon.dnd_heroic_battle_api.mappers.UserMapper;
 import co.simplon.dnd_heroic_battle_api.repositories.UserRepository;
 import co.simplon.dnd_heroic_battle_api.services.UserService;
+import co.simplon.dnd_heroic_battle_api.utils.JwtProvider;
 import jakarta.transaction.Transactional;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
